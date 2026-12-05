@@ -1,0 +1,40 @@
+/* =========================================================
+   KING'S Company — Fallback sem JavaScript
+   Carregado apenas dentro de <noscript>. Garante que todo o
+   conteúdo fique visível de imediato e o formulário funcione
+   com envio nativo (Netlify Forms).
+   ========================================================= */
+
+/* Intro e barra de leitura nunca aparecem */
+.intro, .read-progress { display: none !important; }
+html, body { overflow: auto !important; }
+
+/* Todas as seções visíveis, sem animação de entrada */
+.reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+
+/* Menu: sem drawer; links principais visíveis e quebrando linha no mobile */
+.nav__toggle, .drawer { display: none !important; }
+.nav { position: static; height: auto; }
+.nav__inner { flex-wrap: wrap; padding-top: 1rem; padding-bottom: 1rem; }
+.nav__links { display: flex !important; flex-wrap: wrap; gap: 1rem 1.5rem; }
+.nav__cta { display: inline-flex !important; }
+.hero { padding-top: clamp(3rem, 8vw, 6rem); }
+html { scroll-padding-top: 0; }
+
+/* FAQ sempre aberto */
+.faq__a { grid-template-rows: 1fr !important; }
+.faq__a > p { visibility: visible !important; padding-bottom: 1.5rem !important; }
+.faq__q::after { display: none; }
+.faq__q { cursor: default; }
+
+/* Formulário: todas as etapas de uma vez, envio nativo */
+.form-step { display: grid !important; }
+.progress, .form-step-label, #form-prev, #form-next { display: none !important; }
+#form-submit { display: inline-flex !important; }
+
+/* Calculadora depende de JS: mostra aviso */
+.calc__results::after {
+  content: "Ative o JavaScript para usar a calculadora em tempo real.";
+  display: block; margin-top: 1rem; font-size: .85rem; color: #A3A3A3;
+}
+#roi-to-form { display: none !important; }

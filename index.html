@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KING'S Company | Consultoria Financeira Estratégica e Valuation</title>
+  <meta name="description" content="Consultoria financeira estratégica e valuation para micro e pequenas empresas. Lucro real, governança de caixa e valor de mercado pelo Método Sertão.">
+  <meta name="theme-color" content="#141414">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kingscompany085-dev.github.io/companhia-do-rei/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="KING'S Company">
+  <meta property="og:title" content="KING'S Company | Consultoria Financeira Estratégica e Valuation">
+  <meta property="og:description" content="Lucro real, governança de caixa e valuation para micro e pequenas empresas. Método Sertão.">
+  <meta property="og:url" content="https://kingscompany085-dev.github.io/companhia-do-rei/">
+  <meta property="og:image" content="https://kingscompany085-dev.github.io/companhia-do-rei/assets/kings-emblem-intro.svg">
+  <meta name="twitter:card" content="summary">
+
+  <link rel="icon" href="assets/kings-emblem-intro.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/kings-emblem-intro.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <noscript><link rel="stylesheet" href="noscript.css"></noscript>
+
+  <!-- Carregado no head (sem defer) para decidir a intro antes da primeira pintura; o resto roda no DOMContentLoaded. -->
+  <script src="script.js"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "KING'S Company",
+    "slogan": "K.I.N.G. — Common Investment Need Grows",
+    "description": "Consultoria financeira estratégica e valuation para micro e pequenas empresas.",
+    "url": "https://kingscompany085-dev.github.io/companhia-do-rei/",
+    "logo": "https://kingscompany085-dev.github.io/companhia-do-rei/assets/logo-kings.svg",
+    "areaServed": "BR",
+    "availableLanguage": "pt-BR"
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- 1. Intro executiva (exibida uma vez por sessão) -->
+  <div class="intro" id="intro" aria-hidden="true" data-video="" data-poster="assets/kings-emblem-intro.svg">
+    <div class="intro__stage">
+      <svg class="intro__emblem" viewBox="0 0 512 512" focusable="false">
+        <path class="intro__crown" d="M166 300V184l45 40 45-64 45 64 45-40v116z" pathLength="1"/>
+        <rect class="intro__line" x="166" y="322" width="180" height="8"/>
+      </svg>
+      <p class="intro__word">KING'S</p>
+      <p class="intro__tag">Common Investment Need Grows</p>
+    </div>
+    <button type="button" class="intro__skip" id="intro-skip">Pular</button>
+  </div>
+
+  <div class="read-progress" id="read-progress" aria-hidden="true"></div>
+
+  <!-- 2. Navbar -->
+  <header class="nav" id="topo">
+    <div class="container nav__inner">
+      <a class="brand" href="#inicio" aria-label="KING'S Company, voltar ao início">
+        <svg class="brand__mark" viewBox="0 0 56 62" aria-hidden="true" focusable="false">
+          <path d="M6 46V16l11 10 11-16 11 16 11-10v30z"/>
+          <rect x="6" y="52" width="44" height="4"/>
+        </svg>
+        <span class="brand__text"><strong>KING'S</strong> <span>COMPANY</span></span>
+      </a>
+
+      <nav class="nav__links" aria-label="Navegação principal">
+        <a href="#manifesto">Manifesto</a>
+        <a href="#metodo">Método Sertão</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#calculadora">Calculadora ROI</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <a class="btn btn--primary nav__cta" href="#diagnostico">Solicitar Diagnóstico</a>
+
+      <button type="button" class="nav__toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-drawer" aria-label="Abrir menu">
+        <span></span><span></span>
+      </button>
+    </div>
+
+    <div class="drawer" id="nav-drawer" hidden>
+      <nav aria-label="Navegação móvel">
+        <a href="#manifesto">Manifesto</a>
+        <a href="#metodo">Método Sertão</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#calculadora">Calculadora ROI</a>
+        <a href="#faq">FAQ</a>
+        <a class="btn btn--primary" href="#diagnostico">Solicitar Diagnóstico</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+
+    <!-- 3. Hero -->
+    <section class="section section--dark hero" id="inicio" aria-labelledby="hero-title">
+      <div class="container">
+        <p class="eyebrow reveal">Consultoria financeira estratégica e valuation</p>
+        <h1 class="hero__title reveal" id="hero-title">Lucro real, caixa sob governança e uma empresa que vale o que constrói.</h1>
+        <p class="hero__lead reveal">Ajudamos micro e pequenas empresas a separar faturamento de lucro, organizar o caixa e transformar números em valor de mercado mensurável.</p>
+        <div class="hero__actions reveal">
+          <a class="btn btn--primary btn--lg" href="#diagnostico">Solicitar Diagnóstico Estratégico</a>
+          <a class="btn btn--ghost btn--lg" href="#metodo">Conhecer o Método Sertão</a>
+        </div>
+
+        <ul class="pillars reveal" aria-label="Pilares da KING'S Company">
+          <li><strong><span class="counter" data-target="4" data-pad="2">04</span></strong><span>etapas no Método Sertão</span></li>
+          <li><strong><span class="counter" data-target="100">100</span>%</strong><span>atendimento online</span></li>
+          <li><strong><span class="counter" data-target="0">0</span></strong><span>sistemas ou ERPs vendidos</span></li>
+          <li><strong>NDA</strong><span>em todo projeto</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 4. Manifesto e K.I.N.G. -->
+    <section class="section section--light" id="manifesto" aria-labelledby="manifesto-title">
+      <div class="container manifesto">
+        <div class="manifesto__text">
+          <p class="eyebrow reveal">Manifesto</p>
+          <h2 class="section__title reveal" id="manifesto-title">Decisões guiadas por fundamentos, não por intuição.</h2>
+          <p class="reveal">Toda empresa pequena carrega o mesmo dilema: muito esforço, pouca clareza sobre quanto realmente sobra. Acreditamos que o empresário merece o mesmo rigor financeiro que as grandes companhias usam para decidir, só que traduzido para a realidade de quem toca a operação todos os dias.</p>
+          <p class="reveal">Não vendemos software. Não terceirizamos o raciocínio. Sentamos com o dono, lemos os números com ele e construímos um plano que se sustenta em caixa, margem e valor.</p>
+        </div>
+
+        <div class="king reveal" aria-labelledby="king-title">
+          <p class="king__label" id="king-title">O acrônimo K.I.N.G.</p>
+          <p class="king__phrase"><span>Common</span> <span>Investment</span> <span>Need</span> <span>Grows</span></p>
+          <dl class="king__list">
+            <div><dt>Common</dt><dd>Fundamentos financeiros que valem para qualquer porte de empresa.</dd></div>
+            <div><dt>Investment</dt><dd>Cada real alocado precisa justificar seu retorno.</dd></div>
+            <div><dt>Need</dt><dd>Partimos da necessidade real do negócio, não de pacotes prontos.</dd></div>
+            <div><dt>Grows</dt><dd>Crescimento sustentado por lucro e caixa, não apenas por faturamento.</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Dores -->
+    <section class="section section--dark" id="dores" aria-labelledby="dores-title">
+      <div class="container">
+        <p class="eyebrow reveal">Diagnóstico</p>
+        <h2 class="section__title reveal" id="dores-title">Os quatro sintomas que mais destroem valor nas pequenas empresas.</h2>
+        <div class="grid grid--4 pains">
+          <article class="pain reveal">
+            <span class="pain__index">01</span>
+            <h3>Caixa sem previsibilidade</h3>
+            <p>O mês fecha no susto. Não existe projeção de entradas e saídas, e cada decisão de compra ou contratação é uma aposta.</p>
+          </article>
+          <article class="pain reveal">
+            <span class="pain__index">02</span>
+            <h3>Mistura patrimonial</h3>
+            <p>Contas pessoais e da empresa se confundem. O resultado real some no meio de retiradas sem critério.</p>
+          </article>
+          <article class="pain reveal">
+            <span class="pain__index">03</span>
+            <h3>Precificação intuitiva</h3>
+            <p>O preço segue o concorrente ou o feeling. Vende-se muito, mas a margem real nunca foi medida.</p>
+          </article>
+          <article class="pain reveal">
+            <span class="pain__index">04</span>
+            <h3>Empresa sem valor mensurável</h3>
+            <p>Anos de trabalho sem saber quanto o negócio vale. Sem valuation, não há base para sócio, sucessão ou venda.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Método Sertão -->
+    <section class="section section--light" id="metodo" aria-labelledby="metodo-title">
+      <div class="container">
+        <p class="eyebrow reveal">Metodologia proprietária</p>
+        <h2 class="section__title reveal" id="metodo-title">Método Sertão</h2>
+        <p class="section__lead reveal">Nascido da lógica de quem prospera com poucos recursos: medir com precisão, guardar com disciplina e crescer com fundamento. Quatro etapas sequenciais, cada uma com entregáveis próprios.</p>
+        <ol class="steps">
+          <li class="step reveal">
+            <span class="step__num">01</span>
+            <h3>Raio-X Financeiro</h3>
+            <p>Leitura completa de extratos, faturamento, custos e endividamento. Mapeamos onde o dinheiro entra, onde vaza e quanto realmente sobra.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step__num">02</span>
+            <h3>Saneamento de Caixa e DRE Gerencial</h3>
+            <p>Separação patrimonial, plano de contas e DRE gerencial mensal. O empresário passa a enxergar o resultado com a mesma lente do mercado.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step__num">03</span>
+            <h3>Governança e Engenharia de Margem</h3>
+            <p>Revisão de precificação, mix de produtos e estrutura de custos. Rotina de decisão com indicadores e pró-labore definido.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step__num">04</span>
+            <h3>Escala e Valuation</h3>
+            <p>Projeções, cenários de crescimento e valuation por Fluxo de Caixa Descontado e múltiplos. A empresa passa a ter preço defensável.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 7. Serviços -->
+    <section class="section section--dark" id="servicos" aria-labelledby="servicos-title">
+      <div class="container">
+        <p class="eyebrow reveal">Serviços estratégicos</p>
+        <h2 class="section__title reveal" id="servicos-title">Frentes de trabalho com escopo claro e entregável definido.</h2>
+        <div class="grid grid--3 services">
+          <article class="service reveal">
+            <h3>Análise de DRE Gerencial</h3>
+            <p>Estruturação e leitura mensal da DRE gerencial, com margem de contribuição, ponto de equilíbrio e resultado operacional real.</p>
+          </article>
+          <article class="service reveal">
+            <h3>Engenharia de Fluxo de Caixa</h3>
+            <p>Fluxo de caixa projetado de 13 semanas e 12 meses, política de capital de giro e calendário de pagamentos e recebimentos.</p>
+          </article>
+          <article class="service reveal">
+            <h3>Valuation</h3>
+            <p>Avaliação por Fluxo de Caixa Descontado e múltiplos de mercado, com premissas documentadas e análise de sensibilidade.</p>
+          </article>
+          <article class="service reveal">
+            <h3>Reestruturação de Margens</h3>
+            <p>Revisão de preços, custos diretos e despesas fixas para recuperar margem sem sacrificar volume nem qualidade.</p>
+          </article>
+          <article class="service reveal">
+            <h3>Aconselhamento Financeiro</h3>
+            <p>Acompanhamento executivo recorrente: o dono decide com um par técnico ao lado, mês a mês.</p>
+          </article>
+          <article class="service service--cta reveal">
+            <h3>Não sabe por onde começar?</h3>
+            <p>O diagnóstico estratégico define qual frente gera mais retorno primeiro.</p>
+            <a class="btn btn--primary" href="#diagnostico">Solicitar Diagnóstico</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Consultoria pura -->
+    <section class="section section--light" id="consultoria" aria-labelledby="consultoria-title">
+      <div class="container">
+        <p class="eyebrow reveal">Posicionamento boutique</p>
+        <h2 class="section__title reveal" id="consultoria-title">Consultoria pura. Sem sistema para vender.</h2>
+        <p class="section__lead reveal">Nossa única receita é o resultado da sua empresa. Isso muda a natureza da recomendação.</p>
+        <div class="compare reveal" role="table" aria-label="Comparativo entre consultoria estratégica independente e dependência de ERP">
+          <div class="compare__row compare__row--head" role="row">
+            <span role="columnheader">Critério</span>
+            <span role="columnheader">KING'S Company</span>
+            <span role="columnheader">Venda de ERP genérico</span>
+          </div>
+          <div class="compare__row" role="row">
+            <span role="rowheader">Ponto de partida</span>
+            <span role="cell">O problema financeiro do negócio</span>
+            <span role="cell">A ferramenta que precisa ser vendida</span>
+          </div>
+          <div class="compare__row" role="row">
+            <span role="rowheader">Entrega</span>
+            <span role="cell">Análise, decisão e plano de ação</span>
+            <span role="cell">Licença, implantação e treinamento</span>
+          </div>
+          <div class="compare__row" role="row">
+            <span role="rowheader">Quem interpreta os números</span>
+            <span role="cell">Consultor sênior junto com o dono</span>
+            <span role="cell">O próprio empresário, sozinho</span>
+          </div>
+          <div class="compare__row" role="row">
+            <span role="rowheader">Ferramentas</span>
+            <span role="cell">As que você já usa, organizadas</span>
+            <span role="cell">Migração obrigatória e ruído operacional</span>
+          </div>
+          <div class="compare__row" role="row">
+            <span role="rowheader">Conflito de interesse</span>
+            <span role="cell">Nenhum: remuneração pelo trabalho consultivo</span>
+            <span role="cell">Comissão atrelada à venda do sistema</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. Calculadora de ROI -->
+    <section class="section section--dark" id="calculadora" aria-labelledby="calc-title">
+      <div class="container">
+        <p class="eyebrow reveal">Calculadora de ROI</p>
+        <h2 class="section__title reveal" id="calc-title">Quanto caixa sua empresa pode estar deixando na mesa?</h2>
+        <p class="section__lead reveal">Simulação ilustrativa. Ajuste os valores e veja o efeito em tempo real.</p>
+
+        <div class="calc reveal">
+          <form class="calc__inputs" id="roi-form" novalidate>
+            <div class="field">
+              <label for="roi-revenue">Faturamento mensal</label>
+              <input type="text" id="roi-revenue" inputmode="numeric" autocomplete="off" value="R$ 150.000">
+              <input type="range" id="roi-revenue-range" min="10000" max="2000000" step="5000" value="150000" aria-label="Faturamento mensal, controle deslizante">
+            </div>
+            <div class="field">
+              <label for="roi-margin">Margem líquida atual (%)</label>
+              <input type="number" id="roi-margin" min="-30" max="60" step="0.5" value="8">
+              <input type="range" id="roi-margin-range" min="-30" max="60" step="0.5" value="8" aria-label="Margem líquida atual, controle deslizante">
+            </div>
+            <div class="field">
+              <label for="roi-leak">Ineficiência ou vazamento operacional estimado (%)</label>
+              <input type="number" id="roi-leak" min="0" max="30" step="0.5" value="5">
+              <input type="range" id="roi-leak-range" min="0" max="30" step="0.5" value="5" aria-label="Vazamento operacional, controle deslizante">
+            </div>
+          </form>
+
+          <div class="calc__results" aria-live="polite">
+            <div class="result">
+              <span class="result__label">Recuperação estimada de caixa / mês</span>
+              <strong class="result__value" id="out-monthly">R$ 0</strong>
+            </div>
+            <div class="result">
+              <span class="result__label">Recuperação estimada / ano</span>
+              <strong class="result__value" id="out-annual">R$ 0</strong>
+            </div>
+            <div class="result">
+              <span class="result__label">Margem líquida projetada</span>
+              <strong class="result__value" id="out-margin">0%</strong>
+            </div>
+            <div class="result result--accent">
+              <span class="result__label">Impacto projetado no valuation</span>
+              <strong class="result__value" id="out-valuation">R$ 0</strong>
+            </div>
+            <p class="calc__note">Premissas: recuperação = faturamento × percentual de vazamento. Impacto no valuation = recuperação anual × múltiplo de referência de 4× o lucro anual, conservador para empresas de pequeno porte. Valores indicativos, não constituem laudo.</p>
+            <button type="button" class="btn btn--primary btn--block" id="roi-to-form">Levar simulação para o diagnóstico</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. Rigor técnico -->
+    <section class="section section--light" id="rigor" aria-labelledby="rigor-title">
+      <div class="container">
+        <p class="eyebrow reveal">Rigor técnico</p>
+        <h2 class="section__title reveal" id="rigor-title">Confidencialidade, cadência e entregáveis.</h2>
+        <div class="grid grid--4 rigor">
+          <div class="rigor__item reveal">
+            <h3>Sigilo por contrato</h3>
+            <p>Acordo de confidencialidade (NDA) assinado antes do envio de qualquer documento. Dados tratados conforme a LGPD.</p>
+          </div>
+          <div class="rigor__item reveal">
+            <h3>100% online</h3>
+            <p>Reuniões por videoconferência e troca de documentos em ambiente seguro. Atendemos empresas de todo o Brasil.</p>
+          </div>
+          <div class="rigor__item reveal">
+            <h3>Cadência executiva</h3>
+            <p>Reuniões quinzenais de 60 minutos com pauta prévia, decisões registradas e próximos passos com responsáveis.</p>
+          </div>
+          <div class="rigor__item reveal">
+            <h3>Relatórios gerenciais</h3>
+            <p>DRE gerencial, fluxo de caixa e painel de indicadores mensais, com sumário executivo de uma página.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. FAQ -->
+    <section class="section section--dark" id="faq" aria-labelledby="faq-title">
+      <div class="container container--narrow">
+        <p class="eyebrow reveal">FAQ executivo</p>
+        <h2 class="section__title reveal" id="faq-title">Perguntas frequentes</h2>
+        <div class="faq">
+          <div class="faq__item reveal">
+            <h3><button type="button" class="faq__q" aria-expanded="false" aria-controls="faq-1" id="faq-1-btn">Qual o perfil de empresa atendida?</button></h3>
+            <div class="faq__a" id="faq-1" role="region" aria-labelledby="faq-1-btn">
+              <p>Micro e pequenas empresas de comércio, serviços e indústria leve, em geral com faturamento entre R$ 30 mil e R$ 2 milhões por mês, em que o dono ainda concentra as decisões financeiras.</p>
+            </div>
+          </div>
+          <div class="faq__item reveal">
+            <h3><button type="button" class="faq__q" aria-expanded="false" aria-controls="faq-2" id="faq-2-btn">Como meus dados são protegidos?</button></h3>
+            <div class="faq__a" id="faq-2" role="region" aria-labelledby="faq-2-btn">
+              <p>Assinamos NDA antes de qualquer troca de documentos. As informações são usadas exclusivamente no projeto, com acesso restrito à equipe responsável e tratamento conforme a LGPD.</p>
+            </div>
+          </div>
+          <div class="faq__item reveal">
+            <h3><button type="button" class="faq__q" aria-expanded="false" aria-controls="faq-3" id="faq-3-btn">Quanto tempo leva para ver resultado?</button></h3>
+            <div class="faq__a" id="faq-3" role="region" aria-labelledby="faq-3-btn">
+              <p>O Raio-X Financeiro é concluído nas primeiras semanas e já aponta vazamentos de caixa. O ciclo completo do Método Sertão costuma levar de 3 a 6 meses, conforme a organização dos dados de partida.</p>
+            </div>
+          </div>
+          <div class="faq__item reveal">
+            <h3><button type="button" class="faq__q" aria-expanded="false" aria-controls="faq-4" id="faq-4-btn">Preciso trocar meu sistema ou contratar um ERP?</button></h3>
+            <div class="faq__a" id="faq-4" role="region" aria-labelledby="faq-4-btn">
+              <p>Não. Trabalhamos com o que você já tem, de planilhas a sistemas existentes. Não vendemos nem implantamos ERP, e não recebemos comissão de fornecedores.</p>
+            </div>
+          </div>
+          <div class="faq__item reveal">
+            <h3><button type="button" class="faq__q" aria-expanded="false" aria-controls="faq-5" id="faq-5-btn">A KING'S substitui meu contador?</button></h3>
+            <div class="faq__a" id="faq-5" role="region" aria-labelledby="faq-5-btn">
+              <p>Não. A contabilidade cuida das obrigações fiscais. Nós cuidamos da gestão financeira e da estratégia: margem, caixa, decisão e valor. Os dois trabalhos se complementam.</p>
+            </div>
+          </div>
+          <div class="faq__item reveal">
+            <h3><button type="button" class="faq__q" aria-expanded="false" aria-controls="faq-6" id="faq-6-btn">O que diferencia a KING'S de outras consultorias?</button></h3>
+            <div class="faq__a" id="faq-6" role="region" aria-labelledby="faq-6-btn">
+              <p>Metodologia própria, o Método Sertão, foco exclusivo em micro e pequenas empresas, independência total de fornecedores de software e entregáveis com linguagem de mercado, inclusive valuation.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12. Formulário -->
+    <section class="section section--gray" id="diagnostico" aria-labelledby="form-title">
+      <div class="container form-wrap">
+        <div class="form-intro">
+          <p class="eyebrow reveal">Diagnóstico estratégico</p>
+          <h2 class="section__title reveal" id="form-title">Comece pelo diagnóstico.</h2>
+          <p class="reveal">Três etapas curtas. Retornamos em até um dia útil para agendar uma conversa inicial confidencial.</p>
+        </div>
+
+        <form class="lead-form reveal" id="lead-form" name="diagnostico" method="POST" action="/"
+              data-netlify="true" netlify-honeypot="bot-field" data-endpoint="" novalidate>
+          <input type="hidden" name="form-name" value="diagnostico">
+          <p class="hp" aria-hidden="true">
+            <label>Não preencha este campo: <input name="bot-field" tabindex="-1" autocomplete="off"></label>
+          </p>
+
+          <div class="progress" aria-hidden="true"><div class="progress__bar" id="form-progress"></div></div>
+          <p class="form-step-label" id="form-step-label" aria-live="polite">Etapa 1 de 3</p>
+
+          <fieldset class="form-step is-active" data-step="1">
+            <legend>Quem é você</legend>
+            <div class="field">
+              <label for="f-nome">Nome completo</label>
+              <input type="text" id="f-nome" name="nome" autocomplete="name" required minlength="3" aria-describedby="f-nome-err">
+              <span class="field__error" id="f-nome-err"></span>
+            </div>
+            <div class="field">
+              <label for="f-cargo">Cargo</label>
+              <input type="text" id="f-cargo" name="cargo" autocomplete="organization-title" required minlength="2" aria-describedby="f-cargo-err">
+              <span class="field__error" id="f-cargo-err"></span>
+            </div>
+            <div class="field">
+              <label for="f-empresa">Nome da empresa</label>
+              <input type="text" id="f-empresa" name="empresa" autocomplete="organization" required minlength="2" aria-describedby="f-empresa-err">
+              <span class="field__error" id="f-empresa-err"></span>
+            </div>
+            <div class="field">
+              <label for="f-cidade">Cidade / Estado</label>
+              <input type="text" id="f-cidade" name="cidade_estado" placeholder="Ex.: Recife / PE" required minlength="3" aria-describedby="f-cidade-err">
+              <span class="field__error" id="f-cidade-err"></span>
+            </div>
+          </fieldset>
+
+          <fieldset class="form-step" data-step="2">
+            <legend>Sua empresa</legend>
+            <div class="field">
+              <label for="f-faturamento">Faixa de faturamento mensal</label>
+              <select id="f-faturamento" name="faixa_faturamento" required aria-describedby="f-faturamento-err">
+                <option value="">Selecione</option>
+                <option>Até R$ 30 mil</option>
+                <option>R$ 30 mil a R$ 100 mil</option>
+                <option>R$ 100 mil a R$ 300 mil</option>
+                <option>R$ 300 mil a R$ 1 milhão</option>
+                <option>Acima de R$ 1 milhão</option>
+              </select>
+              <span class="field__error" id="f-faturamento-err"></span>
+            </div>
+            <div class="field">
+              <label for="f-gargalo">Principal gargalo financeiro</label>
+              <select id="f-gargalo" name="gargalo" required aria-describedby="f-gargalo-err">
+                <option value="">Selecione</option>
+                <option>Caixa sem previsibilidade</option>
+                <option>Mistura entre contas pessoais e da empresa</option>
+                <option>Precificação e margem</option>
+                <option>Endividamento</option>
+                <option>Valuation, sociedade ou venda da empresa</option>
+                <option>Outro</option>
+              </select>
+              <span class="field__error" id="f-gargalo-err"></span>
+            </div>
+            <div class="field">
+              <label for="f-simulacao">Resumo da simulação de ROI (opcional)</label>
+              <textarea id="f-simulacao" name="simulacao_roi" rows="4" readonly placeholder="Use a Calculadora de ROI e clique em “Levar simulação para o diagnóstico” para preencher automaticamente."></textarea>
+            </div>
+          </fieldset>
+
+          <fieldset class="form-step" data-step="3">
+            <legend>Contato</legend>
+            <div class="field">
+              <label for="f-whatsapp">WhatsApp</label>
+              <input type="tel" id="f-whatsapp" name="whatsapp" autocomplete="tel-national" inputmode="numeric" placeholder="(81) 99999-9999" required aria-describedby="f-whatsapp-err">
+              <span class="field__error" id="f-whatsapp-err"></span>
+            </div>
+            <div class="field">
+              <label for="f-email">E-mail corporativo</label>
+              <input type="email" id="f-email" name="email" autocomplete="email" required aria-describedby="f-email-err">
+              <span class="field__error" id="f-email-err"></span>
+            </div>
+            <div class="field">
+              <label for="f-periodo">Melhor período para contato</label>
+              <select id="f-periodo" name="periodo_contato" required aria-describedby="f-periodo-err">
+                <option value="">Selecione</option>
+                <option>Manhã (8h às 12h)</option>
+                <option>Tarde (12h às 18h)</option>
+                <option>Noite (18h às 20h)</option>
+              </select>
+              <span class="field__error" id="f-periodo-err"></span>
+            </div>
+            <p class="form-legal">Ao enviar, você concorda em ser contatado pela KING'S Company. Seus dados são confidenciais e não serão compartilhados.</p>
+          </fieldset>
+
+          <div class="form-nav">
+            <button type="button" class="btn btn--ghost-dark" id="form-prev" hidden>Voltar</button>
+            <button type="button" class="btn btn--primary" id="form-next">Continuar</button>
+            <button type="submit" class="btn btn--primary" id="form-submit">Enviar solicitação</button>
+          </div>
+
+          <div class="form-status" id="form-status" role="status" aria-live="polite" tabindex="-1"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <img src="assets/logo-kings.svg" alt="KING'S Company" width="200" height="40">
+        <p class="footer__motto"><strong>K.I.N.G.</strong> Common Investment Need Grows</p>
+        <p>Consultoria financeira estratégica e valuation para micro e pequenas empresas.</p>
+      </div>
+      <nav class="footer__nav" aria-label="Navegação do rodapé">
+        <a href="#manifesto">Manifesto</a>
+        <a href="#metodo">Método Sertão</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#calculadora">Calculadora ROI</a>
+        <a href="#faq">FAQ</a>
+        <a href="#diagnostico">Solicitar Diagnóstico</a>
+      </nav>
+    </div>
+    <div class="container footer__legal">
+      <p>Confidencialidade: todas as informações compartilhadas com a KING'S Company são protegidas por acordo de sigilo e tratadas conforme a LGPD. Simulações neste site são ilustrativas e não constituem recomendação de investimento.</p>
+      <p>© <span id="year">2026</span> KING'S Company. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+</body>
+</html>

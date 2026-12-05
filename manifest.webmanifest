@@ -1,0 +1,14 @@
+{
+  "name": "KING'S Company — Consultoria Financeira Estratégica",
+  "short_name": "KING'S",
+  "description": "Consultoria financeira estratégica e valuation para micro e pequenas empresas.",
+  "lang": "pt-BR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#141414",
+  "theme_color": "#141414",
+  "icons": [
+    { "src": "assets/kings-emblem-intro.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
