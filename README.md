@@ -1,27 +1,24 @@
-# KING'S Company — Site institucional
+# Kings Consultoria — site
 
-Site estático (HTML, CSS e JS puros), pronto para GitHub + Netlify.
+Site estático (HTML, CSS e JS puros), sem build.
 
 ## Rodar localmente
 ```bash
 python3 -m http.server 8080
 # abra http://localhost:8080
 ```
-O envio do formulário só funciona publicado no Netlify (ou com `data-endpoint` preenchido).
 
-## Publicação atual: GitHub Pages
+## Publicação (GitHub Pages)
 Endereço: https://kingscompany085-dev.github.io/companhia-do-rei/
-Ative em *Settings → Pages → Deploy from a branch → main / (root)*. O GitHub Pages em repositório privado exige plano pago; no plano gratuito o repositório precisa ser público.
-
-O formulário envia para o Formspree (`data-endpoint` e `action` no `<form id="lead-form">`). As solicitações chegam no painel e no e-mail da conta Formspree. Os arquivos `netlify.toml`, `_headers` e `_redirects` são ignorados lá e passam a valer se o site for para o Netlify.
-
-## Deploy no Netlify (alternativa)
-1. Suba esta pasta para um repositório no GitHub.
-2. No Netlify: *Add new site → Import from Git*, escolha o repositório. Não há comando de build; a pasta publicada é a raiz.
-3. Em *Forms*, ative a detecção de formulários. As solicitações chegam no formulário `diagnostico`.
+Ative em *Settings → Pages → Deploy from a branch → main / (root)*.
 
 ## Ajustes rápidos
+- **Formulário:** envia para o Formspree pelo `data-endpoint` do `<form id="lead">`. O campo oculto `origem` marca as mensagens como "Kings Consultoria".
 - **Domínio próprio:** troque `https://kingscompany085-dev.github.io/companhia-do-rei` em `index.html`, `robots.txt` e `sitemap.xml`, e o prefixo `/companhia-do-rei/` em `404.html`.
-- **Endpoint externo (JSON):** preencha `data-endpoint="https://..."` no `<form id="lead-form">` e adicione o domínio em `connect-src` no `_headers`.
-- **Vídeo na intro:** coloque o arquivo em `assets/` e preencha `data-video="assets/intro.mp4"` na `<div id="intro">`.
-- **Múltiplo de valuation da calculadora:** `VALUATION_MULTIPLE` em `script.js` (padrão 4×).
+- **Gráfico do topo:** os valores de exemplo ficam em `cash` no `script.js`.
+
+Direção visual feita com unslop, de Damir Sokolovsky (@heydamir), licença CC BY 4.0.
+
+## Claude Code neste repositório
+- **Hook** (`.claude/settings.json`): depois de cada edição de um `.js`, roda `node --check` e devolve o erro ao Claude se a sintaxe quebrar.
+- **MCP Playwright** (`.mcp.json`): permite ao Claude abrir o site num navegador e tirar fotos da tela. Na primeira vez, o Claude Code pede para aprovar o servidor. Precisa de Node.js.

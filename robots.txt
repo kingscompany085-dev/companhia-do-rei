@@ -1,5 +1,3 @@
 User-agent: *
 Allow: /
-Disallow: /companhia-do-rei/404.html
-
 Sitemap: https://kingscompany085-dev.github.io/companhia-do-rei/sitemap.xml
