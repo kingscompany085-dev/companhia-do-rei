@@ -44,7 +44,7 @@
 </header>
 
 <main id="conteudo">
-  <section class="hero" id="topo">
+  <section class="hero ruled" id="topo">
     <div class="wrap hero__in">
       <div class="hero__text">
         <h1>Números em ordem para a sua empresa e para o seu patrimônio</h1>
@@ -55,30 +55,37 @@
         </div>
       </div>
 
-      <figure class="sheet" aria-label="Exemplo de relatório de diagnóstico">
-        <div class="sheet__head">
-          <span>Diagnóstico financeiro</span>
-          <span class="mono muted">Exemplo · Distribuidora Serra Azul</span>
+      <figure class="sheet" aria-label="Exemplos de relatório">
+        <div class="tabs" role="tablist" aria-label="Tipo de relatório">
+          <button role="tab" id="t-emp" aria-controls="p-emp" aria-selected="true">Empresa</button>
+          <button role="tab" id="t-pes" aria-controls="p-pes" aria-selected="false" tabindex="-1">Pessoal</button>
         </div>
-        <div class="sheet__fig">
+
+        <div class="panel" id="p-emp" role="tabpanel" aria-labelledby="t-emp">
+          <div class="sheet__head"><span>Diagnóstico financeiro</span><span class="mono muted">Distribuidora Serra Azul</span></div>
           <div class="sheet__label">
             <span class="muted">Saldo de caixa no fim do mês</span>
-            <strong class="mono" id="saldo">R$ 182 mil</strong>
+            <strong class="mono" data-count="41,182" data-fmt="mil">R$ 182 mil</strong>
             <span class="mono pos">+R$ 64 mil vs jan</span>
           </div>
-          <div class="fig" id="cash" role="img" aria-label="Saldo de caixa de janeiro a dezembro, com o ponto mais baixo em abril, R$ 41 mil, e alta até R$ 182 mil em dezembro"></div>
+          <div class="fig" data-chart="emp" role="img" aria-label="Saldo de caixa de janeiro a dezembro: cai até R$ 41 mil em abril e sobe até R$ 182 mil em dezembro"></div>
+          <ul class="rows">
+            <li><span>Prazo médio de recebimento</span><span class="mono">48 → 31 dias</span></li>
+            <li><span>Margem de contribuição</span><span class="mono">22% → 27%</span></li>
+            <li><span>Despesa fixa sobre receita</span><span class="mono">19% → 15%</span></li>
+          </ul>
         </div>
-        <ul class="sheet__rows">
-          <li><span>Prazo médio de recebimento</span><span class="mono">48 → 31 dias</span></li>
-          <li><span>Margem de contribuição</span><span class="mono">22% → 27%</span></li>
-          <li><span>Despesa fixa sobre receita</span><span class="mono">19% → 15%</span></li>
-        </ul>
 
-        <div class="wallet" aria-label="Exemplo de carteira pessoal">
-          <div class="wallet__head"><span>Carteira pessoal</span><span class="mono muted">Exemplo</span></div>
-          <div class="bar" aria-hidden="true">
-            <i style="width:20%" class="b1"></i><i style="width:45%" class="b2"></i><i style="width:25%" class="b3"></i><i style="width:10%" class="b4"></i>
+        <div class="panel" id="p-pes" role="tabpanel" aria-labelledby="t-pes" hidden>
+          <div class="sheet__head"><span>Plano de patrimônio</span><span class="mono muted">Marina, 38 anos</span></div>
+          <div class="sheet__label">
+            <span class="muted">Patrimônio projetado aos 58</span>
+            <strong class="mono" data-count="0.18,1.30" data-fmt="mi">R$ 1,30 mi</strong>
+            <span class="mono pos">+R$ 100 mil acima da meta</span>
           </div>
+          <div class="fig" data-chart="pes" role="img" aria-label="Patrimônio projetado de R$ 180 mil hoje até R$ 1,30 milhão em 20 anos, acima da meta de R$ 1,2 milhão"></div>
+          <p class="note muted">Aporte de R$ 2.300 por mês e retorno real de 4,5% ao ano</p>
+          <div class="bar" aria-hidden="true"><i style="width:20%" class="b1"></i><i style="width:45%" class="b2"></i><i style="width:25%" class="b3"></i><i style="width:10%" class="b4"></i></div>
           <ul class="legend">
             <li><i class="b1"></i>Reserva <span class="mono">20%</span></li>
             <li><i class="b2"></i>Renda fixa <span class="mono">45%</span></li>
@@ -92,39 +99,41 @@
   </section>
 
   <section class="band" id="empresas">
-    <div class="wrap split">
-      <div class="split__head reveal">
+    <div class="wrap">
+      <div class="sec-head reveal">
         <h2>Para empresas</h2>
         <p>Para donos e gestores que querem saber para onde vai o dinheiro, quanto a operação realmente dá de margem e o que mudar primeiro.</p>
       </div>
-      <ul class="ledger reveal-list">
-        <li><h3>Diagnóstico financeiro e de gestão</h3><p>Leitura do caixa, dos custos e dos processos, com os pontos que mais pesam no resultado.</p></li>
-        <li><h3>Fluxo de caixa e capital de giro</h3><p>Projeção semanal e mensal, prazos de pagamento e recebimento, e a necessidade real de capital.</p></li>
-        <li><h3>Custos, preço e margem</h3><p>Custo por produto ou serviço, formação de preço e onde a margem está sendo perdida.</p></li>
-        <li><h3>Planejamento e metas</h3><p>Orçamento anual, metas por área e um plano de ação com responsáveis e datas.</p></li>
-        <li><h3>Indicadores e rotina de gestão</h3><p>Poucos indicadores que importam, revisados numa reunião mensal curta.</p></li>
-      </ul>
+      <div class="ledger reveal-list" role="table" aria-label="Serviços para empresas">
+        <div class="ledger__th" role="row"><span role="columnheader">Conta</span><span role="columnheader">Serviço</span><span role="columnheader">Você recebe</span></div>
+        <div class="ledger__tr" role="row"><span class="code mono" role="cell">1.01</span><div role="cell"><h3>Diagnóstico financeiro e de gestão</h3><p>Leitura do caixa, dos custos e dos processos, com os pontos que mais pesam no resultado.</p></div><span class="give" role="cell">Relatório de diagnóstico</span></div>
+        <div class="ledger__tr" role="row"><span class="code mono" role="cell">1.02</span><div role="cell"><h3>Fluxo de caixa e capital de giro</h3><p>Projeção semanal e mensal, prazos de pagamento e recebimento, e a necessidade real de capital.</p></div><span class="give" role="cell">Projeção de caixa</span></div>
+        <div class="ledger__tr" role="row"><span class="code mono" role="cell">1.03</span><div role="cell"><h3>Custos, preço e margem</h3><p>Custo por produto ou serviço, formação de preço e onde a margem está sendo perdida.</p></div><span class="give" role="cell">Planilha de custos e preços</span></div>
+        <div class="ledger__tr" role="row"><span class="code mono" role="cell">1.04</span><div role="cell"><h3>Planejamento e metas</h3><p>Orçamento anual, metas por área e um plano de ação com responsáveis e datas.</p></div><span class="give" role="cell">Orçamento e plano de ação</span></div>
+        <div class="ledger__tr" role="row"><span class="code mono" role="cell">1.05</span><div role="cell"><h3>Indicadores e rotina de gestão</h3><p>Poucos indicadores que importam, revisados numa reunião mensal curta.</p></div><span class="give" role="cell">Painel de indicadores</span></div>
+      </div>
     </div>
   </section>
 
   <section class="band band--alt" id="investimentos">
-    <div class="wrap split">
-      <div class="split__head reveal">
+    <div class="wrap">
+      <div class="sec-head reveal">
         <h2>Para você e sua família</h2>
         <p>Para quem quer organizar o orçamento, proteger a reserva e investir com objetivo e prazo definidos.</p>
       </div>
-      <ul class="ledger reveal-list">
-        <li><h3>Orçamento e reserva de emergência</h3><p>Entradas, saídas e quanto guardar por mês, com uma reserva do tamanho certo para a sua realidade.</p></li>
-        <li><h3>Objetivos e perfil de risco</h3><p>Cada objetivo com valor e prazo, e o quanto de oscilação você aceita para chegar lá.</p></li>
-        <li><h3>Montagem e revisão da carteira</h3><p>Divisão entre reserva, renda fixa, ações e exterior, revisada quando a vida ou o mercado mudam.</p></li>
-        <li><h3>Aposentadoria e longo prazo</h3><p>Quanto acumular, por quanto tempo e qual renda esse patrimônio pode gerar.</p></li>
-      </ul>
+      <div class="ledger reveal-list" role="table" aria-label="Serviços de investimento pessoal">
+        <div class="ledger__th" role="row"><span role="columnheader">Conta</span><span role="columnheader">Serviço</span><span role="columnheader">Você recebe</span></div>
+        <div class="ledger__tr" role="row"><span class="code mono" role="cell">2.01</span><div role="cell"><h3>Orçamento e reserva de emergência</h3><p>Entradas, saídas e quanto guardar por mês, com uma reserva do tamanho certo para a sua realidade.</p></div><span class="give" role="cell">Orçamento da família</span></div>
+        <div class="ledger__tr" role="row"><span class="code mono" role="cell">2.02</span><div role="cell"><h3>Objetivos e perfil de risco</h3><p>Cada objetivo com valor e prazo, e o quanto de oscilação você aceita para chegar lá.</p></div><span class="give" role="cell">Mapa de objetivos</span></div>
+        <div class="ledger__tr" role="row"><span class="code mono" role="cell">2.03</span><div role="cell"><h3>Montagem e revisão da carteira</h3><p>Divisão entre reserva, renda fixa, ações e exterior, revisada quando a vida ou o mercado mudam.</p></div><span class="give" role="cell">Proposta de carteira</span></div>
+        <div class="ledger__tr" role="row"><span class="code mono" role="cell">2.04</span><div role="cell"><h3>Aposentadoria e longo prazo</h3><p>Quanto acumular, por quanto tempo e qual renda esse patrimônio pode gerar.</p></div><span class="give" role="cell">Plano de patrimônio</span></div>
+      </div>
     </div>
   </section>
 
   <section class="band" id="processo">
     <div class="wrap">
-      <h2 class="h2--wide reveal">Como trabalhamos</h2>
+      <div class="sec-head reveal"><h2>Como trabalhamos</h2><p>Da primeira conversa ao acompanhamento, cada etapa termina com algo concreto na sua mão.</p></div>
       <ol class="steps reveal-list">
         <li><h3>Conversa inicial</h3><p>Entendemos o momento, os objetivos e o que já foi tentado. Sem compromisso.</p></li>
         <li><h3>Diagnóstico</h3><p>Levantamos os números e mostramos com clareza onde estão os problemas e as oportunidades.</p></li>
@@ -135,12 +144,13 @@
   </section>
 
   <section class="band band--dark" id="contato">
-    <div class="wrap split">
-      <div class="split__head reveal">
+    <div class="wrap contact">
+      <div class="sec-head reveal">
         <h2>Agende uma conversa</h2>
         <p>Conte em poucas linhas o que você quer resolver. Respondemos pelo WhatsApp ou por e-mail para marcar o primeiro encontro.</p>
       </div>
-      <form class="form reveal" id="lead" action="https://formspree.io/f/xeakqelp" method="POST" data-endpoint="https://formspree.io/f/xeakqelp" novalidate>
+      <form class="card ruled reveal" id="lead" action="https://formspree.io/f/xeakqelp" method="POST" data-endpoint="https://formspree.io/f/xeakqelp" novalidate>
+        <div class="card__head"><span>Ficha de contato</span><span class="mono muted" id="data"></span></div>
         <input type="hidden" name="origem" value="Kings Consultoria">
         <div class="hp" aria-hidden="true"><label>Não preencha <input name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
         <div class="field">
@@ -170,9 +180,9 @@
         </fieldset>
         <div class="field">
           <label for="f-msg">O que você quer resolver</label>
-          <textarea id="f-msg" name="mensagem" rows="4"></textarea>
+          <textarea id="f-msg" name="mensagem" rows="3"></textarea>
         </div>
-        <button class="btn" type="submit">Enviar</button>
+        <button class="btn" type="submit">Enviar ficha</button>
         <p class="status" id="status" role="status" aria-live="polite"></p>
       </form>
     </div>
@@ -180,9 +190,12 @@
 </main>
 
 <footer class="foot">
-  <div class="wrap foot__in">
-    <span>Kings Consultoria</span>
-    <span class="muted">© <span id="ano">2026</span></span>
+  <div class="wrap">
+    <p class="foot__mark">Kings Consultoria</p>
+    <div class="foot__in">
+      <span>Consultoria empresarial e de investimento pessoal</span>
+      <span>© <span id="ano">2026</span></span>
+    </div>
   </div>
 </footer>
 
