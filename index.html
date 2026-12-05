@@ -17,6 +17,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="styles.css">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:image" content="https://kingscompany085-dev.github.io/companhia-do-rei/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -57,7 +63,7 @@
         <div class="sheet__fig">
           <div class="sheet__label">
             <span class="muted">Saldo de caixa no fim do mês</span>
-            <strong class="mono">R$ 182 mil</strong>
+            <strong class="mono" id="saldo">R$ 182 mil</strong>
             <span class="mono pos">+R$ 64 mil vs jan</span>
           </div>
           <div class="fig" id="cash" role="img" aria-label="Saldo de caixa de janeiro a dezembro, com o ponto mais baixo em abril, R$ 41 mil, e alta até R$ 182 mil em dezembro"></div>
@@ -87,11 +93,11 @@
 
   <section class="band" id="empresas">
     <div class="wrap split">
-      <div class="split__head">
+      <div class="split__head reveal">
         <h2>Para empresas</h2>
         <p>Para donos e gestores que querem saber para onde vai o dinheiro, quanto a operação realmente dá de margem e o que mudar primeiro.</p>
       </div>
-      <ul class="ledger">
+      <ul class="ledger reveal-list">
         <li><h3>Diagnóstico financeiro e de gestão</h3><p>Leitura do caixa, dos custos e dos processos, com os pontos que mais pesam no resultado.</p></li>
         <li><h3>Fluxo de caixa e capital de giro</h3><p>Projeção semanal e mensal, prazos de pagamento e recebimento, e a necessidade real de capital.</p></li>
         <li><h3>Custos, preço e margem</h3><p>Custo por produto ou serviço, formação de preço e onde a margem está sendo perdida.</p></li>
@@ -103,11 +109,11 @@
 
   <section class="band band--alt" id="investimentos">
     <div class="wrap split">
-      <div class="split__head">
+      <div class="split__head reveal">
         <h2>Para você e sua família</h2>
         <p>Para quem quer organizar o orçamento, proteger a reserva e investir com objetivo e prazo definidos.</p>
       </div>
-      <ul class="ledger">
+      <ul class="ledger reveal-list">
         <li><h3>Orçamento e reserva de emergência</h3><p>Entradas, saídas e quanto guardar por mês, com uma reserva do tamanho certo para a sua realidade.</p></li>
         <li><h3>Objetivos e perfil de risco</h3><p>Cada objetivo com valor e prazo, e o quanto de oscilação você aceita para chegar lá.</p></li>
         <li><h3>Montagem e revisão da carteira</h3><p>Divisão entre reserva, renda fixa, ações e exterior, revisada quando a vida ou o mercado mudam.</p></li>
@@ -118,8 +124,8 @@
 
   <section class="band" id="processo">
     <div class="wrap">
-      <h2 class="h2--wide">Como trabalhamos</h2>
-      <ol class="steps">
+      <h2 class="h2--wide reveal">Como trabalhamos</h2>
+      <ol class="steps reveal-list">
         <li><h3>Conversa inicial</h3><p>Entendemos o momento, os objetivos e o que já foi tentado. Sem compromisso.</p></li>
         <li><h3>Diagnóstico</h3><p>Levantamos os números e mostramos com clareza onde estão os problemas e as oportunidades.</p></li>
         <li><h3>Plano</h3><p>Ações priorizadas, com metas, prazos e responsáveis, em linguagem direta.</p></li>
@@ -130,11 +136,11 @@
 
   <section class="band band--dark" id="contato">
     <div class="wrap split">
-      <div class="split__head">
+      <div class="split__head reveal">
         <h2>Agende uma conversa</h2>
         <p>Conte em poucas linhas o que você quer resolver. Respondemos pelo WhatsApp ou por e-mail para marcar o primeiro encontro.</p>
       </div>
-      <form class="form" id="lead" action="https://formspree.io/f/xeakqelp" method="POST" data-endpoint="https://formspree.io/f/xeakqelp" novalidate>
+      <form class="form reveal" id="lead" action="https://formspree.io/f/xeakqelp" method="POST" data-endpoint="https://formspree.io/f/xeakqelp" novalidate>
         <input type="hidden" name="origem" value="Kings Consultoria">
         <div class="hp" aria-hidden="true"><label>Não preencha <input name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
         <div class="field">

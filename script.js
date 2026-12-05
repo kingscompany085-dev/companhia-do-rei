@@ -33,13 +33,35 @@
       `<text style="fill:var(--muted);font-family:var(--mono)" x="${x(i)}" y="${H - 4}" text-anchor="${i === 0 ? 'start' : i === 11 ? 'end' : 'middle'}" font-size="11">${m}</text>`).join('');
     const low = pts[3], last = pts[11];
     fig.innerHTML = `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">${grid}
-      <path d="${d} L${W},${H - padB} L0,${H - padB} Z" style="fill:var(--ink)" opacity=".05"/>
-      <path d="${d}" fill="none" style="stroke:var(--ink)" stroke-width="1.75"/>
-      <circle style="fill:var(--card);stroke:var(--accent)" cx="${low[0]}" cy="${low[1]}" r="4" stroke-width="1.75"/>
-      <text style="fill:var(--accent-ink);font-family:var(--mono)" x="${low[0] + 8}" y="${low[1] + 16}" font-size="11">R$ 41 mil</text>
-      <circle cx="${last[0]}" cy="${last[1]}" r="4" style="fill:var(--ink)"/>
+      <path class="area" d="${d} L${W},${H - padB} L0,${H - padB} Z" style="fill:var(--ink)" opacity=".05"/>
+      <path class="line" pathLength="1" d="${d}" fill="none" style="stroke:var(--ink)" stroke-width="1.75"/>
+      <circle class="dot dot-low" style="fill:var(--card);stroke:var(--accent)" cx="${low[0]}" cy="${low[1]}" r="4" stroke-width="1.75"/>
+      <text class="tag" style="fill:var(--accent-ink);font-family:var(--mono)" x="${low[0] + 8}" y="${low[1] + 16}" font-size="11">R$ 41 mil</text>
+      <circle class="dot dot-last" cx="${last[0]}" cy="${last[1]}" r="4" style="fill:var(--ink)"/>
       ${labels}</svg>`;
   };
+  const motion = matchMedia('(prefers-reduced-motion: no-preference)').matches;
+  if (motion) {
+    fig.classList.add('anim');
+    setTimeout(() => fig.classList.remove('anim'), 2600); // redesenhos depois disso não repetem a animação
+
+    // Saldo sobe junto com a linha
+    const saldo = $('#saldo'), t0 = performance.now() + 450, dur = 1600;
+    const tick = (t) => {
+      const p = Math.min(1, Math.max(0, (t - t0) / dur)), e = 1 - Math.pow(1 - p, 3);
+      saldo.textContent = `R$ ${Math.round(41 + (182 - 41) * e)} mil`;
+      if (p < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+
+    // Seções aparecem ao rolar
+    const io = new IntersectionObserver((entries) => entries.forEach((en) => {
+      if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+    }), { rootMargin: '0px 0px -10% 0px' });
+    document.querySelectorAll('.reveal, .reveal-list').forEach((el) => io.observe(el));
+  } else {
+    document.documentElement.classList.remove('js');
+  }
   const ro = new ResizeObserver(draw);
   ro.observe(fig);
 
