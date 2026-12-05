@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://kingscompany085-dev.github.io/companhia-do-rei/sitemap.xml
