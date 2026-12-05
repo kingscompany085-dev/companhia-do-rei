@@ -18,3 +18,7 @@ Ative em *Settings → Pages → Deploy from a branch → main / (root)*.
 - **Gráfico do topo:** os valores de exemplo ficam em `cash` no `script.js`.
 
 Direção visual feita com unslop, de Damir Sokolovsky (@heydamir), licença CC BY 4.0.
+
+## Claude Code neste repositório
+- **Hook** (`.claude/settings.json`): depois de cada edição de um `.js`, roda `node --check` e devolve o erro ao Claude se a sintaxe quebrar.
+- **MCP Playwright** (`.mcp.json`): permite ao Claude abrir o site num navegador e tirar fotos da tela. Na primeira vez, o Claude Code pede para aprovar o servidor. Precisa de Node.js.
