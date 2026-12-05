@@ -48,11 +48,11 @@
       const m = pts[c.mark];
       extra = `<circle class="dot" style="fill:var(--card);stroke:var(--accent)" cx="${m[0]}" cy="${m[1]}" r="4" stroke-width="1.75"/>
         <text class="tag" style="fill:var(--accent-ink);font-family:var(--mono)" x="${m[0] + 8}" y="${m[1] + 16}" font-size="11">${c.tag}</text>
-        <circle class="dot" style="fill:var(--ink)" cx="${last[0]}" cy="${last[1]}" r="4"/>`;
+        <circle class="dot" style="fill:var(--tone)" cx="${last[0]}" cy="${last[1]}" r="4"/>`;
     }
     fig.innerHTML = `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">${grid}
-      <path class="area" d="${d} L${W},${H - padB} L0,${H - padB} Z" style="fill:var(--ink)" opacity=".05"/>
-      <path class="line" pathLength="1" d="${d}" fill="none" style="stroke:var(--ink)" stroke-width="1.75"/>
+      <path class="area" d="${d} L${W},${H - padB} L0,${H - padB} Z" style="fill:var(--tone)" opacity=".08"/>
+      <path class="line" pathLength="1" d="${d}" fill="none" style="stroke:var(--tone)" stroke-width="2"/>
       ${extra}${labels}</svg>`;
   };
   const ro = new ResizeObserver((es) => es.forEach((e) => svg(e.target)));
