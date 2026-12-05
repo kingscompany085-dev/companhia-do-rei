@@ -13,7 +13,7 @@ O envio do formulário só funciona publicado no Netlify (ou com `data-endpoint`
 Endereço: https://kingscompany085-dev.github.io/companhia-do-rei/
 Ative em *Settings → Pages → Deploy from a branch → main / (root)*. O GitHub Pages em repositório privado exige plano pago; no plano gratuito o repositório precisa ser público.
 
-No GitHub Pages o formulário **não** tem Netlify Forms: preencha `data-endpoint` (ex.: Formspree) para receber os envios. Os arquivos `netlify.toml`, `_headers` e `_redirects` são ignorados lá e passam a valer se o site for para o Netlify.
+O formulário envia para o Formspree (`data-endpoint` e `action` no `<form id="lead-form">`). As solicitações chegam no painel e no e-mail da conta Formspree. Os arquivos `netlify.toml`, `_headers` e `_redirects` são ignorados lá e passam a valer se o site for para o Netlify.
 
 ## Deploy no Netlify (alternativa)
 1. Suba esta pasta para um repositório no GitHub.
